@@ -219,10 +219,10 @@ internal class InjectionManager(ILogger logger)
         
         foreach (var dependency in dependenciesToInsert)
         {
-            if (mainBinaryDependencies.Contains(dependency.Name))
-                continue;
-            
             var runPath = dependency.GetRunPath(_packageInfo.DirectoriesInfo);
+
+            if (mainBinaryDependencies.Contains(runPath))
+                continue;
 
             await mainBinary.InsertDependency(runPath);
             logger.LogInformation("Inserted load command {} into {}", runPath, mainBinary.Name);
